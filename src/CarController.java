@@ -34,9 +34,9 @@ public class CarController {
             for (Car car : cars) {
                 car.move();
                 // repaint() calls the paintComponent method of the panel
-                frame.drawPanel.revalidate();
-                frame.drawPanel.repaint();
             }
+            frame.drawPanel.revalidate();
+            frame.drawPanel.repaint();
              
         }
     }
