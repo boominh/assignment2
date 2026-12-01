@@ -1,7 +1,7 @@
 import java.awt.*;
 import java.awt.geom.Point2D;
 
-public abstract class Car implements Movable {
+public abstract class Car implements Movable, IPanelDrawable {
     private int nrDoors; // Number of doors on the car
     private double enginePower; // Engine power of the car
     private double currentSpeed; // The current speed of the car
@@ -56,6 +56,15 @@ public abstract class Car implements Movable {
         color = clr;
     }
 
+    public Point2D.Double getPosition(){
+        return new Point2D.Double(currentPosition.x, currentPosition.y);
+    }
+
+    // quick fix to be able to set initial position
+    public void setPosition(double x, double y) {
+        currentPosition = new Point2D.Double(x, y);
+    }
+
     public void startEngine() {
         currentSpeed = 0.1;
     }
@@ -96,4 +105,7 @@ public abstract class Car implements Movable {
         inputValue = Math.max(inputValue, min);
         return inputValue;
     }
+
+    // IPanelDrawable
+    public abstract String getImagePath();
 }

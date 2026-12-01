@@ -17,9 +17,9 @@ public class CarController {
     private Timer timer = new Timer(delay, new TimerListener());
 
     // The frame that represents this instance View of the MVC pattern
-    CarView frame;
-    // TODO A list of cars, modify if needed
-    ArrayList<Car> cars = new ArrayList<>();
+    private CarView frame;
+    
+    private ArrayList<Car> cars = new ArrayList<>();
 
     public void startTimer() {
         this.timer.start();
@@ -30,26 +30,82 @@ public class CarController {
      */
     private class TimerListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-            /*
+            
             for (Car car : cars) {
                 car.move();
-                int x = (int) Math.round(car.getPosition().getX());
-                int y = (int) Math.round(car.getPosition().getY());
-                frame.drawPanel.moveit(x, y);
                 // repaint() calls the paintComponent method of the panel
-                frame.drawPanel.revalidate();
-                frame.drawPanel.repaint();
             }
-             */
+            frame.drawPanel.revalidate();
+            frame.drawPanel.repaint();
+             
+        }
+    }
+
+    void newFrame(String frameName, CarController cc) {
+        frame = new CarView(frameName, cc);
+        for (Car car : cars) {
+            frame.drawPanel.addDrawable(car);
+        }
+    }
+
+    void addCar(Car car){
+        cars.add(car);
+        if (frame != null){
+            frame.drawPanel.addDrawable(car);
         }
     }
 
     void gas(int amount) {
-        /* TODO adapt to your needs
         double gas = ((double) amount) / 100;
         for (Car car : cars) {
             car.gas(gas);
         }
-        */
+    }
+
+    void brake(int amount) {
+       double brake = ((double) amount) / 100;
+        for (Car car : cars) {
+            car.brake(brake);
+        }
+    }
+
+    void turnLeft() {
+        for (Car car : cars) {
+            car.turnLeft();
+        }
+    }
+
+    void turnRight() {
+        for (Car car : cars) {
+            car.turnRight();
+        }
+    }
+
+    void turboOn() {
+        for (Car car : cars) {
+            if (car instanceof Saab95){
+                ((Saab95)car).setTurboOn();
+            }
+        }
+    }
+
+    void turboOff(){
+        for (Car car : cars) {
+            if (car instanceof Saab95){
+                ((Saab95)car).setTurboOff();
+            }
+        }
+    }
+
+    void startEngine(){
+        for (Car car : cars) {
+            car.startEngine();
+        }
+    }    
+
+    void stopEngine(){
+        for (Car car : cars) {
+            car.stopEngine();
+        }
     }
 }
