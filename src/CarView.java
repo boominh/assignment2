@@ -54,6 +54,7 @@ public class CarView extends JFrame {
         this.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
 
         this.add(drawPanel);
+        carC.subscribe(drawPanel);
 
         SpinnerModel spinnerModel =
                 new SpinnerNumberModel(gasAmount, //initial value

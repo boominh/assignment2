@@ -1,6 +1,8 @@
 void main() {
     // Instance of this class
+
     CarController cc = new CarController();
+    CarView view = new CarView("CarSim 2.0", cc);
     
     Volvo240 volvo = new Volvo240();
     Saab95 saab = new Saab95();
@@ -10,8 +12,6 @@ void main() {
     
     cc.addCar(volvo);
     cc.addCar(saab);
-    
-    // Start a new view and send a reference to the controller
-    cc.newFrame("CarSim 1.0", cc);
+
     cc.startTimer();
 }

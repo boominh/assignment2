@@ -16,10 +16,8 @@ public class CarController {
     // each step between delays.
     private Timer timer = new Timer(delay, new TimerListener());
 
-    // The frame that represents this instance View of the MVC pattern
-    private CarView frame;
-    
     private ArrayList<Car> cars = new ArrayList<>();
+    private ArrayList<DrawableUpdateListener> listeners = new ArrayList<>();
 
     public void startTimer() {
         this.timer.start();
@@ -30,29 +28,21 @@ public class CarController {
      */
     private class TimerListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-            
-            for (Car car : cars) {
-                car.move();
-                // repaint() calls the paintComponent method of the panel
-            }
-            frame.drawPanel.revalidate();
-            frame.drawPanel.repaint();
-             
+            for (Car car : cars)
+                car.move(); 
+
+            notifyCarMoved();
         }
     }
-
-    void newFrame(String frameName, CarController cc) {
-        frame = new CarView(frameName, cc);
-        for (Car car : cars) {
-            frame.drawPanel.addDrawable(car);
-        }
-    }
-
-    void addCar(Car car){
+    
+    public void addCar(Car car) {
         cars.add(car);
-        if (frame != null){
-            frame.drawPanel.addDrawable(car);
-        }
+        notifyCarAdded(car);
+    }
+
+    public void removeCar(Car car) {
+        cars.remove(car);
+        notifyCarRemoved(car);
     }
 
     void gas(int amount) {
@@ -107,5 +97,43 @@ public class CarController {
         for (Car car : cars) {
             car.stopEngine();
         }
+    }
+
+    // -- Observer pattern methods --
+    // TODO: debate whether this controller is too thicc ( ⅄ )
+
+    public void subscribe(DrawableUpdateListener listener) {
+        // Prevents duplicates
+        if (listeners.contains(listener))
+            return;
+
+        listeners.add(listener);
+
+        // Adds existing cars
+        for (Car car : cars) {
+            listener.onDrawableAdded(car);
+        }
+    }
+
+    public void thumbsDownReportUnsubscribe(DrawableUpdateListener listener) {
+        listeners.remove(listener);
+    }
+
+    private void notifyCarMoved() {
+        for (DrawableUpdateListener listener : listeners) {
+            listener.onDrawableUpdated();
+        }            
+    }
+
+    private void notifyCarAdded(Car car) {
+        for (DrawableUpdateListener listener : listeners) {
+            listener.onDrawableAdded(car);
+        }            
+    }
+        
+    private void notifyCarRemoved(Car car) {
+        for (DrawableUpdateListener listener : listeners) {
+            listener.onDrawableRemoved(car);
+        }            
     }
 }

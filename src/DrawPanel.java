@@ -7,11 +7,11 @@ import java.util.ArrayList;
 
 // This panel represents the animated part of the view with the car images.
 
-public class DrawPanel extends JPanel {
-    ArrayList<IPanelDrawable> drawables = new ArrayList<>();
+public class DrawPanel extends JPanel implements DrawableUpdateListener{
+    ArrayList<IDrawable> drawables = new ArrayList<>();
     ArrayList<BufferedImage> images = new ArrayList<>();
 
-    public void addDrawable(IPanelDrawable drawable){
+    public void addDrawable(IDrawable drawable) {
         try {
             BufferedImage image = ImageIO.read(DrawPanel.class.getResourceAsStream(drawable.getImagePath()));    
             images.add(image);
@@ -22,11 +22,17 @@ public class DrawPanel extends JPanel {
         }
     }
 
+    public void removeDrawable(IDrawable drawable) {
+        drawables.remove(drawable);
+    }
+
     // Initializes the panel and reads the images
     public DrawPanel(int x, int y) {
         this.setDoubleBuffered(true);
         this.setPreferredSize(new Dimension(x, y));
         this.setBackground(Color.green);
+        // TODO: debate whether or not to require CarController on init
+        // would depend on CarController, but avoid forgetting to subscribe
     }
 
     // This method is called each time the panel updates/refreshes/repaints itself
@@ -42,5 +48,20 @@ public class DrawPanel extends JPanel {
                 null
             ); // see javadoc for more info on the parameters
         }
+    }
+
+    // -- CarUpdateListener methods --
+
+    public void onDrawableUpdated() {
+        revalidate();
+        repaint();
+    }
+
+    public void onDrawableAdded(IDrawable drawable) {
+        addDrawable(drawable);
+    }
+
+    public void onDrawableRemoved(IDrawable drawable) {
+        removeDrawable(drawable);
     }
 }
