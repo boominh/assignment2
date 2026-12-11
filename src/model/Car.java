@@ -1,7 +1,10 @@
+package model;
 import java.awt.*;
 import java.awt.geom.Point2D;
 
-public abstract class Car implements Movable, IPanelDrawable {
+import view.ICarDrawable;
+
+public abstract class Car implements Movable, ICarDrawable {
     private int nrDoors; // Number of doors on the car
     private double enginePower; // Engine power of the car
     private double currentSpeed; // The current speed of the car
