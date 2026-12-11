@@ -16,8 +16,9 @@ public class AppWindow extends JFrame {
     private ArrayList<JPanel> panels = new ArrayList<>();
 
     public AppWindow(String framename, ArrayList<JPanel> panels) {
+        IO.println("Panels: " + panels);
         for (JPanel panel : panels)
-            this.panels.add(panel);
+            this.add(panel);
 
         initComponents(framename);
     }

@@ -3,7 +3,6 @@ package view;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.jar.JarEntry;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -16,7 +15,6 @@ import controller.CarController;
 
 public class ButtonPanel {
     private static int X = ViewConstants.getWindowWidth();
-    private static int Y = ViewConstants.getWindowHeight();
 
     JPanel controlPanel = new JPanel();
     JPanel gasPanel = new JPanel();
@@ -53,7 +51,6 @@ public class ButtonPanel {
         gasPanel.setLayout(new BorderLayout());
         gasPanel.add(gasLabel, BorderLayout.PAGE_START);
         gasPanel.add(gasSpinner, BorderLayout.PAGE_END);
-
         
         controlPanel.setLayout(new GridLayout(2,4));
 
@@ -66,24 +63,17 @@ public class ButtonPanel {
         controlPanel.setPreferredSize(new Dimension((X/2)+4, 200));
         controlPanel.setBackground(Color.CYAN);
         
-        
         startButton.setBackground(Color.blue);
         startButton.setForeground(Color.green);
         startButton.setPreferredSize(new Dimension(X/5-15,200));
-        //this.add(controlPanel);
-        //this.add(gasPanel);
-        //this.add(startButton);
-        //this.add(stopButton);
 
         stopButton.setBackground(Color.red);
         stopButton.setForeground(Color.black);
         stopButton.setPreferredSize(new Dimension(X/5-15,200));
 
-        // controlPanel.add(startButton, 6);
-        // controlPanel.add(stopButton, 7);
+        controlPanel.add(startButton, 6);
+        controlPanel.add(stopButton, 7);
 
-        // This actionListener is for the gas button only
-        // TODO: Create more for each component as necessary
         gasButton.addActionListener(e -> {
             carC.gas(gasAmount);
         });

@@ -2,12 +2,14 @@ package controller;
 import javax.swing.*;
 
 import model.Car;
+import model.CarFactory;
 import model.Saab95;
 import service.CarUpdateObserver;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.Random;
 
 /*
  * This class represents the Controller part in the MVC pattern.
@@ -21,6 +23,7 @@ public class CarController {
     // The timer is started with a listener (see below) that executes the statements
     // each step between delays.
     private Timer timer = new Timer(delay, new TimerListener());
+    private int maxCarAmount = 10;
 
     private ArrayList<Car> cars = new ArrayList<>();
     private ArrayList<CarUpdateObserver> observers = new ArrayList<>();
@@ -42,11 +45,25 @@ public class CarController {
     }
     
     public void addCar(Car car) {
+        if (cars.size() >= maxCarAmount)
+            return;
+    
+        if (car == null)
+            car = CarFactory.createRandomCar();
+
         cars.add(car);
         notifyCarAdded(car);
     }
 
     public void removeCar(Car car) {
+        if (cars.isEmpty())
+            return;
+
+        if (car == null) {
+            Random random = new Random();            
+            car = cars.get(random.nextInt(cars.size()));
+        }
+        
         cars.remove(car);
         notifyCarRemoved(car);
     }
