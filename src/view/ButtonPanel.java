@@ -29,6 +29,8 @@ public class ButtonPanel {
     JButton rightButton = new JButton("→ Turn right →");
     JButton turboOnButton = new JButton("Saab Turbo on");
     JButton turboOffButton = new JButton("Saab Turbo off");
+    JButton addCarButton = new JButton("Add Car");
+    JButton removeCarButton = new JButton("Remove Car");
 
     JButton startButton = new JButton("Start all cars");
     JButton stopButton = new JButton("Stop all cars");
@@ -52,7 +54,7 @@ public class ButtonPanel {
         gasPanel.add(gasLabel, BorderLayout.PAGE_START);
         gasPanel.add(gasSpinner, BorderLayout.PAGE_END);
         
-        controlPanel.setLayout(new GridLayout(2,4));
+        controlPanel.setLayout(new GridLayout(2,5));
 
         controlPanel.add(gasButton, 0);
         controlPanel.add(turboOnButton, 1);
@@ -60,7 +62,7 @@ public class ButtonPanel {
         controlPanel.add(turboOffButton, 3);
         controlPanel.add(leftButton, 4);
         controlPanel.add(rightButton, 5);
-        controlPanel.setPreferredSize(new Dimension((X/2)+4, 200));
+        controlPanel.setPreferredSize(new Dimension((X), 200));
         controlPanel.setBackground(Color.CYAN);
         
         startButton.setBackground(Color.blue);
@@ -73,6 +75,8 @@ public class ButtonPanel {
 
         controlPanel.add(startButton, 6);
         controlPanel.add(stopButton, 7);
+        controlPanel.add(addCarButton, 8);
+        controlPanel.add(removeCarButton, 9);
 
         gasButton.addActionListener(e -> {
             carC.gas(gasAmount);
@@ -97,6 +101,12 @@ public class ButtonPanel {
         });
         stopButton.addActionListener(e -> {
             carC.stopEngine();
+        });
+        addCarButton.addActionListener(e -> {
+            carC.addCar();
+        });
+        removeCarButton.addActionListener(e -> {
+            carC.removeCar();
         });
     }
 
